@@ -19,3 +19,5 @@ CLAUDE.*
 # Misc
 .nocommit
 *.bak*
+
+**/.claude/settings.local.json

@@ -75,3 +75,8 @@ tccServices()
   } |
     jq -s 'add | unique_by(.service,.client) | group_by(.service) | map({(.[0].service | ltrimstr("kTCCService")): map(.client)}) | add'
 }
+
+pruneEmpty()
+{
+  find ${1:-./} -empty -exec rm -rvi +
+}
