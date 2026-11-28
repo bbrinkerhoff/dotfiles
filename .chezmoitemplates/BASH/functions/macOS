@@ -78,5 +78,13 @@ tccServices()
 
 pruneEmpty()
 {
-  find ${1:-./} -empty -exec rm -rv {} +
+  local root=${1:-./} out pass=0
+  [[ -d $root ]] || {
+    echo "prune_empty: '$root' is not a directory" >&2
+    return 1
+  }
+  while out=$(find "$root" -mindepth 1 -depth -empty -print -delete) && [[ -n $out ]]; do
+    ((++pass))
+    printf 'pass %d:\n%s\n' "$pass" "$out"
+  done
 }
