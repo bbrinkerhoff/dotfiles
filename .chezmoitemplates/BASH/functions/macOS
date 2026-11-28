@@ -78,5 +78,5 @@ tccServices()
 
 pruneEmpty()
 {
-  find ${1:-./} -empty -exec rm -rvi +
+  find ${1:-./} -empty -exec rm -rvi {} +
 }
