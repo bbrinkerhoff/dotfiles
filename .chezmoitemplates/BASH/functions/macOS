@@ -79,12 +79,22 @@ tccServices()
 pruneEmpty()
 {
   local root=${1:-./} out pass=0
-  [[ -d $root ]] || {
-    echo "prune_empty: '$root' is not a directory" >&2
+  [[ -d ${root} ]] || {
+    echo "prune_empty: '${root}' is not a directory" >&2
     return 1
   }
-  while out=$(find "$root" -mindepth 1 -depth -empty -print -delete) && [[ -n $out ]]; do
+  while out=$(find "${root}" -mindepth 1 -depth -empty -print -delete) && [[ -n ${out} ]]; do
     ((++pass))
-    printf 'pass %d:\n%s\n' "$pass" "$out"
+    printf 'pass %d:\n%s\n' "${pass}" "${out}"
   done
+}
+
+webpToJPEG()
+{
+  local root=${1:-./}
+  [[ -d ${root} ]] || {
+    echo "WEBP to JPEG: '${root}' is not a directory" >&2
+    return 1
+  }
+  find . -mindepth 1 -depth -type f -iname "*.webp" -exec bash -c 'for f; do sips -s format jpeg "${f}" --out "${f%.*}.jpg"; trash -v "${f}"; done' _ {} +
 }
