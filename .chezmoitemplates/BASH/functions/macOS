@@ -89,11 +89,11 @@ pruneEmpty()
   done
 }
 
-webpToJPEG()
+WEBP2JPEG()
 {
   local root=${1:-./}
   [[ -d ${root} ]] || {
-    echo "WEBP to JPEG: '${root}' is not a directory" >&2
+    echo "WEBP2JPEG: '${root}' is not a directory" >&2
     return 1
   }
   find . -mindepth 1 -depth -type f -iname "*.webp" -exec bash -c 'for f; do sips -s format jpeg "${f}" --out "${f%.*}.jpg"; trash -v "${f}"; done' _ {} +
